@@ -9,7 +9,7 @@
 <body>
   <header class="header">
     <div class="header-inner">
-      <h1 class="logo">Online <span>Shopping</span></h1>
+      <h1 class="logo">Online<span>Shopping</span></h1>
       <nav class="nav">
         <button id="navCatalog" class="nav-btn active">Каталог</button>
         <button id="navCart" class="nav-btn">Корзина</button>
@@ -19,7 +19,7 @@
       <div class="header-cart">
         <span class="header-cart-label">Корзина</span>
         <span id="headerUnits">0 шт.</span>
-        <span id="headerTotal">0 ₽</span>
+        <span id="headerTotal">0 р</span>
       </div>
       <span class="version">v3.0</span>
     </div>
@@ -29,44 +29,43 @@
     <p id="notice" class="notice">Учебный проект: вход и оплата имитируются, реальные списания не выполняются.</p>
 
     <section id="sectionCatalog" class="section">
-      <div class="layout">
-        <div class="catalog-side">
-          <div class="filters">
-            <div class="filter-row">
-              <span class="filter-title">Категория</span>
-              <div class="buttons">
-                <button id="all" class="category active">Все товары</button>
-                <button id="electronics" class="category">Электроника</button>
-                <button id="clothes" class="category">Одежда</button>
-                <button id="home" class="category">Дом</button>
-              </div>
-            </div>
-            <div class="filter-row">
-              <span class="filter-title">Поиск и цена</span>
-              <div class="fields">
-                <input id="search" class="search" type="text" placeholder="Название товара">
-                <input id="minPrice" class="num" type="text" placeholder="Цена от">
-                <input id="maxPrice" class="num" type="text" placeholder="Цена до">
-                <button id="apply" class="primary">Применить</button>
-                <button id="reset" class="ghost">Сбросить фильтры</button>
-              </div>
-            </div>
-            <div class="filter-row">
-              <span class="filter-title">Сортировка</span>
-              <div class="buttons">
-                <button id="asc" class="sort">По возрастанию</button>
-                <button id="desc" class="sort">По убыванию</button>
-              </div>
-            </div>
+      <div class="filters">
+        <div class="filter-row">
+          <span class="filter-title">Категория</span>
+          <div class="buttons">
+            <button id="all" class="category active">Все товары</button>
+            <button id="electronics" class="category">Электроника</button>
+            <button id="clothes" class="category">Одежда</button>
+            <button id="home" class="category">Дом</button>
           </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-title">Поиск и цена</span>
+          <div class="fields">
+            <input id="search" class="search" type="text" placeholder="Название товара">
+            <input id="minPrice" class="num" type="text" placeholder="Цена от">
+            <input id="maxPrice" class="num" type="text" placeholder="Цена до">
+            <button id="apply" class="primary">Применить</button>
+            <button id="reset" class="ghost">Сбросить фильтры</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-title">Сортировка</span>
+          <div class="buttons">
+            <button id="asc" class="sort">По возрастанию</button>
+            <button id="desc" class="sort">По убыванию</button>
+          </div>
+        </div>
+      </div>
 
+      <div class="columns">
+        <section>
           <div class="list-head">
             <h2>Главный каталог</h2>
             <p id="counter">Всего товаров: 0</p>
           </div>
-
           <div id="catalog"></div>
-        </div>
+        </section>
 
         <aside class="side">
           <section class="panel">
@@ -77,7 +76,7 @@
             </div>
             <div id="details" class="text-block">Товар не выбран</div>
             <button id="addBtn" class="primary wide">Добавить в корзину</button>
-            <p class="hint">ID товара виден на карточке после выбора или введите его вручную.</p>
+            <p class="hint">Нажмите "Подробнее" на карточке или введите ID вручную.</p>
           </section>
         </aside>
       </div>
@@ -154,12 +153,12 @@
     </section>
 
     <section id="sectionCheckout" class="section hidden">
-      <div class="layout">
+      <div class="columns">
         <div class="panel">
           <h2>Состав заказа</h2>
           <div id="checkoutSummary" class="text-block"></div>
           <div class="totals">
-            <div class="total-row sum"><span>Предварительный итог</span><b id="checkoutTotal">0 ₽</b></div>
+            <div class="total-row sum"><span>Предварительный итог</span><b id="checkoutTotal">0 р</b></div>
           </div>
           <p class="hint">Итог пересчитывается по ценам каталога при подтверждении.</p>
         </div>
@@ -172,22 +171,21 @@
             <input id="address" type="text" placeholder="Учебная, 10">
             <label class="field-label" for="payMethod">Способ оплаты</label>
             <select id="payMethod">
-              <option value="">— выберите способ —</option>
-              <option value="Debit">Debit — собственные средства</option>
-              <option value="Credit">Credit — кредитные средства</option>
+              <option value="">- выберите способ —</option>
+              <option value="Debit">Debit - собственные средства</option>
+              <option value="Credit">Credit - кредитные средства</option>
             </select>
             <p id="checkoutError" class="form-error"></p>
             <button type="submit" class="primary wide">Подтвердить заказ</button>
             <button type="button" id="backToCart" class="ghost wide">Назад в корзину</button>
           </form>
-          <p class="hint">Балансы, лимиты и списания проверяет Java Backend на этапе №4.</p>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <span>Online Shopping • Frontend v3.0 • учебная имитация входа и оплаты</span>
-      <span>Данные браузера: os_profile • os_cart • os_orders</span>
+      <span>Online Shopping - Frontend v3.0</span>
+      <span>os_profile - os_cart - os_orders</span>
     </footer>
   </main>
 
