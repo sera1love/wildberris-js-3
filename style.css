@@ -11,7 +11,6 @@
   --violet: #7303fa;
   --plum: #c2159c;
   --ok: #2fd07a;
-  --warn: #ffb020;
   --danger: #ff5c7a;
   --info: #6aa8ff;
   --gradient: linear-gradient(90deg, #e01ab8 0%, #9b12d8 55%, #7303fa 100%);
@@ -80,7 +79,6 @@ body::before {
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
-  letter-spacing: -0.2px;
 }
 
 .logo span { font-weight: 300; }
@@ -152,18 +150,11 @@ body::before {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 }
 
-.notice.ok { border-left-color: var(--ok); color: #d6f5e4; background: linear-gradient(90deg, rgba(47, 208, 122, 0.08), var(--surface) 40%); }
-.notice.error { border-left-color: var(--danger); color: #ffd9e0; background: linear-gradient(90deg, rgba(255, 92, 122, 0.1), var(--surface) 40%); }
+.notice.ok { border-left-color: var(--ok); color: #d6f5e4; }
+.notice.error { border-left-color: var(--danger); color: #ffd9e0; }
 
 .hidden { display: none; }
 .section { animation: rise 200ms ease-out; }
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 16px;
-  align-items: start;
-}
 
 .filters, .panel {
   position: relative;
@@ -271,12 +262,20 @@ button.ghost:hover { color: var(--text); border-color: var(--magenta); }
 button.small { padding: 6px 10px; font-size: 12px; }
 button.wide { width: 100%; margin-top: 12px; }
 
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+
 .list-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 22px 0 12px;
+  margin: 0 0 12px;
 }
 
 .list-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
@@ -490,14 +489,12 @@ button.wide { width: 100%; margin-top: 12px; }
 }
 
 .order-total { font-size: 18px; font-weight: 700; color: var(--magenta); }
-
 .order-tags { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .badge {
   padding: 3px 9px;
   border: 1px solid var(--border-soft);
   border-radius: 6px;
-  color: var(--muted);
   font-size: 12px;
 }
 
@@ -532,7 +529,7 @@ button.wide { width: 100%; margin-top: 12px; }
 }
 
 @media (max-width: 1080px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
+  .columns { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
