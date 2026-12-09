@@ -4,6 +4,33 @@ let categoryButtons = document.querySelectorAll(".category");
 let sortButtons = document.querySelectorAll(".sort");
 let navButtons = document.querySelectorAll(".nav-btn");
 
+let selectedCategory = "Все товары";
+let sortDirection = "";
+let productss = [];
+
+async function loadProducts() {
+  try {
+    const response = await fetch("./products.json");
+    const data = await response.json();
+    productss = data.products;
+    updateCatalog();
+    showDetails();
+    showCart();
+  } catch (error) {
+    console.error("Ошибка загрузки продуктов:", error);
+  }
+}
+
+let searchQuery = "";
+let priceFrom = null;
+let priceTo = null;
+let selectedId = 0;
+let cart = [];
+
+let profile = null;
+let orders = [];
+let isLoggedIn = false;
+
 let notice = document.querySelector("#notice");
 let details = document.querySelector("#details");
 let cartBox = document.querySelector("#cart");
@@ -48,77 +75,10 @@ let addressInput = document.querySelector("#address");
 let paySelect = document.querySelector("#payMethod");
 let checkoutError = document.querySelector("#checkoutError");
 
-let allBtn = document.querySelector("#all");
-let electronicsBtn = document.querySelector("#electronics");
-let clothesBtn = document.querySelector("#clothes");
-let homeBtn = document.querySelector("#home");
-let ascBtn = document.querySelector("#asc");
-let descBtn = document.querySelector("#desc");
-
-function seedProducts() {
-  return [
-    { id: 1, name: "Ноутбук", category: "Электроника", price: 85000 },
-    { id: 2, name: "Футболка", category: "Одежда", price: 1500 },
-    { id: 3, name: "Чайник", category: "Дом", price: 2800 },
-    { id: 4, name: "Телефон", category: "Электроника", price: 35000 },
-    { id: 5, name: "Куртка", category: "Одежда", price: 6200 },
-    { id: 6, name: "Настольная лампа", category: "Дом", price: 3900 },
-    { id: 7, name: "Наушники", category: "Электроника", price: 4500 },
-    { id: 8, name: "Джинсы", category: "Одежда", price: 3200 },
-    { id: 9, name: "Кружка", category: "Дом", price: 650 }
-  ];
-}
-
-let products = seedProducts();
-
-let selectedCategory = "Все товары";
-let sortDirection = "";
-let searchQuery = "";
-let priceFrom = null;
-let priceTo = null;
-let selectedId = 0;
-let cart = [];
-
-let profile = null;
-let orders = [];
-let isLoggedIn = false;
-
-function setNotice(text, type) {
-  notice.textContent = text;
-  notice.className = "notice " + type;
-}
-
-function setActive(buttons, button) {
-  for (let i = 0; i < buttons.length; i++) {
-    buttons[i].classList.remove("active");
-  }
-  if (button !== null) {
-    button.classList.add("active");
-  }
-}
-
-function findProduct(id) {
-  for (let i = 0; i < products.length; i++) {
-    if (products[i].id === id) {
-      return products[i];
-    }
-  }
-  return null;
-}
-
-function findCartItem(id) {
-  for (let i = 0; i < cart.length; i++) {
-    if (cart[i].productId === id) {
-      return cart[i];
-    }
-  }
-  return null;
-}
-
 function filterByCategory() {
   let result = [];
-  for (let i = 0; i < products.length; i++) {
-    let product = products[i];
+  for (let i = 0; i < productss.length; i++) {
+    let product = productss[i];
     if ((selectedCategory === "Все товары" || product.category === selectedCategory) &&
         (searchQuery === "" || product.name.toLowerCase().includes(searchQuery)) &&
         (priceFrom === null || product.price >= priceFrom) &&
@@ -146,44 +106,67 @@ function sortByPrice(list) {
 function showInfo(list) {
   catalog.textContent = "";
   catalog.className = "";
-  counter.textContent = "Всего товаров: " + list.length;
+  counter.textContent = `Всего товаров: ${list.length}`;
+
   if (list.length === 0) {
     catalog.textContent = "Товары не найдены";
     catalog.className = "empty";
     return;
   }
-  for (let i = 0; i < list.length; i++) {
-    let product = list[i];
-    let card = document.createElement("div");
-    card.className = "product";
-    if (product.id === selectedId) {
-      card.className = "product selected";
-    }
-    let name = document.createElement("span");
-    name.className = "name";
-    name.textContent = product.name;
-    let category = document.createElement("span");
-    category.className = "category-label";
-    category.textContent = product.category;
-    let price = document.createElement("span");
-    price.className = "price";
-    price.textContent = product.price.toLocaleString("ru-RU") + " ₽";
-    let more = document.createElement("button");
-    more.className = "more";
-    more.textContent = "Подробнее";
-    more.addEventListener("click", function () {
+
+  list.forEach((product) => {
+    const card = document.createElement("div");
+    card.className = product.id === selectedId ? "product selected" : "product";
+
+    card.innerHTML = `
+      <span class="name">${product.name}</span>
+      <span class="category-label">${product.category}</span>
+      <span class="price">${product.price.toLocaleString("ru-RU")} ₽</span>
+      <button class="more">Подробнее</button>
+    `;
+
+    card.querySelector(".more").addEventListener("click", () => {
       selectProduct(product.id);
     });
-    card.appendChild(name);
-    card.appendChild(category);
-    card.appendChild(price);
-    card.appendChild(more);
+
     catalog.appendChild(card);
-  }
+  });
 }
 
 function updateCatalog() {
   showInfo(sortByPrice(filterByCategory()));
+}
+
+function setActive(buttons, button) {
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].classList.remove("active");
+  }
+  if (button !== null) {
+    button.classList.add("active");
+  }
+}
+
+function setNotice(text, type) {
+  notice.textContent = text;
+  notice.className = "notice " + type;
+}
+
+function findProduct(id) {
+  for (let i = 0; i < productss.length; i++) {
+    if (productss[i].id === id) {
+      return productss[i];
+    }
+  }
+  return null;
+}
+
+function findCartItem(id) {
+  for (let i = 0; i < cart.length; i++) {
+    if (cart[i].productId === id) {
+      return cart[i];
+    }
+  }
+  return null;
 }
 
 function showDetails() {
@@ -305,22 +288,22 @@ function applyFilters() {
   let from = readPrice(minInput);
   let to = readPrice(maxInput);
   if (from !== null && (!Number.isFinite(from) || from < 0)) {
-    setNotice("Цена «от» должна быть неотрицательным числом. Фильтр не применён.", "error");
+    setNotice("Цена 'от' должна быть неотрицательным числом. Фильтр не применён.", "error");
     return;
   }
   if (to !== null && (!Number.isFinite(to) || to < 0)) {
-    setNotice("Цена «до» должна быть неотрицательным числом. Фильтр не применён.", "error");
+    setNotice("Цена 'до' должна быть неотрицательным числом. Фильтр не применён.", "error");
     return;
   }
   if (from !== null && to !== null && from > to) {
-    setNotice("Минимальная цена больше максимальной. Фильтр не применён.", "error");
+    setNotice("Минимальная цена не может быть больше максимальной. Фильтр не применён.", "error");
     return;
   }
   searchQuery = searchInput.value.trim().toLowerCase();
   priceFrom = from;
   priceTo = to;
   updateCatalog();
-  setNotice("Фильтры применены. Найдено товаров: " + filterByCategory().length + ".", "ok");
+  setNotice("Фильтры применены.", "ok");
 }
 
 function resetFilters() {
@@ -356,7 +339,7 @@ function saveCart() {
   try {
     localStorage.setItem("os_cart", JSON.stringify(cart));
   } catch (error) {
-    setNotice("Не удалось сохранить корзину в браузере.", "error");
+    console.error("Ошибка сохранения корзины:", error);
   }
 }
 
@@ -365,6 +348,7 @@ function saveProfile() {
     localStorage.setItem("os_profile", JSON.stringify(profile));
     return true;
   } catch (error) {
+    console.error("Ошибка сохранения профиля:", error);
     setNotice("Не удалось сохранить профиль в браузере.", "error");
     return false;
   }
@@ -375,67 +359,38 @@ function saveOrders() {
     localStorage.setItem("os_orders", JSON.stringify(orders));
     return true;
   } catch (error) {
-    setNotice("Не удалось сохранить историю заказов.", "error");
+    console.error("Ошибка сохранения истории:", error);
     return false;
   }
 }
 
 function loadCart() {
-  let text = localStorage.getItem("os_cart");
-  if (text === null) {
-    cart = [];
-    return;
-  }
   try {
-    let data = JSON.parse(text);
-    let restored = [];
-    for (let i = 0; i < data.length; i++) {
-      let product = findProduct(data[i].productId);
-      let quantity = data[i].quantity;
-      if (product !== null && Number.isFinite(quantity) && quantity > 0 && quantity % 1 === 0) {
-        restored.push({ productId: product.id, quantity: quantity });
-      }
-    }
-    cart = restored;
+    const text = localStorage.getItem("os_cart");
+    cart = text ? JSON.parse(text) : [];
   } catch (error) {
     cart = [];
-    setNotice("Сохранённая корзина повреждена, начинаем с пустой.", "error");
+    console.error("Ошибка загрузки корзины:", error);
   }
 }
 
 function loadProfile() {
-  let text = localStorage.getItem("os_profile");
-  if (text === null) {
-    profile = null;
-    return;
-  }
   try {
-    let data = JSON.parse(text);
-    if (data && data.email) {
-      profile = { name: data.name, email: data.email };
-    }
+    const text = localStorage.getItem("os_profile");
+    profile = text ? JSON.parse(text) : null;
   } catch (error) {
     profile = null;
-    setNotice("Сохранённый профиль повреждён. Зарегистрируйтесь заново.", "error");
+    console.error("Ошибка загрузки профиля:", error);
   }
 }
 
 function loadOrders() {
-  let text = localStorage.getItem("os_orders");
-  if (text === null) {
-    orders = [];
-    return;
-  }
   try {
-    let data = JSON.parse(text);
-    let restored = [];
-    for (let i = 0; i < data.length; i++) {
-      restored.push(data[i]);
-    }
-    orders = restored;
+    const text = localStorage.getItem("os_orders");
+    orders = text ? JSON.parse(text) : [];
   } catch (error) {
     orders = [];
-    setNotice("Сохранённая история повреждена и не загружена.", "error");
+    console.error("Ошибка загрузки истории:", error);
   }
 }
 
@@ -467,31 +422,19 @@ function showSection(name) {
   }
 }
 
-function countMyOrders() {
-  let count = 0;
-  if (profile === null) {
-    return count;
-  }
-  for (let i = 0; i < orders.length; i++) {
-    if (orders[i].userEmail === profile.email) {
-      count += 1;
-    }
-  }
-  return count;
-}
-
 function showAccount() {
   if (isLoggedIn && profile !== null) {
     guestBox.className = "guest hidden";
     accountBox.className = "panel";
     accountName.textContent = profile.name;
     accountEmail.textContent = profile.email;
-    let count = countMyOrders();
-    if (count === 0) {
-      accountOrders.textContent = "У вас пока нет заказов";
-    } else {
-      accountOrders.textContent = "Оформлено заказов: " + count;
+    let count = 0;
+    for (let i = 0; i < orders.length; i++) {
+      if (orders[i].userEmail === profile.email) {
+        count += 1;
+      }
     }
+    accountOrders.textContent = count === 0 ? "У вас пока нет заказов" : "Оформлено заказов: " + count;
     return;
   }
   accountBox.className = "panel hidden";
@@ -499,7 +442,7 @@ function showAccount() {
 }
 
 function showHistory() {
-  historyList.textContent = "";
+  historyList.innerHTML = "";
   if (!isLoggedIn || profile === null) {
     historyList.textContent = "История доступна после учебного входа.";
     return;
@@ -514,55 +457,31 @@ function showHistory() {
     historyList.textContent = "У вас пока нет заказов.";
     return;
   }
-  mine.sort(function (a, b) { return b.id - a.id; });
-  for (let i = 0; i < mine.length; i++) {
-    let order = mine[i];
-    let card = document.createElement("div");
+  mine.sort((a, b) => b.id - a.id);
+
+  mine.forEach((order) => {
+    const card = document.createElement("div");
     card.className = "order";
+    const lines = order.items.map((item) =>
+      `${item.name} × ${item.quantity} = ${(item.price * item.quantity).toLocaleString("ru-RU")} ₽`
+    ).join("\n");
 
-    let head = document.createElement("div");
-    head.className = "order-head";
-    let number = document.createElement("span");
-    number.className = "order-number";
-    number.textContent = "Заказ №" + order.id;
-    let date = document.createElement("span");
-    date.className = "order-date";
-    date.textContent = order.createdAt;
-    head.appendChild(number);
-    head.appendChild(date);
-
-    let items = document.createElement("div");
-    items.className = "order-items";
-    let text = "";
-    for (let j = 0; j < order.items.length; j++) {
-      let item = order.items[j];
-      text += item.name + " × " + item.quantity + " = " + (item.price * item.quantity).toLocaleString("ru-RU") + " ₽\n";
-    }
-    items.textContent = text;
-
-    let foot = document.createElement("div");
-    foot.className = "order-foot";
-    let sum = document.createElement("span");
-    sum.className = "order-total";
-    sum.textContent = order.total.toLocaleString("ru-RU") + " ₽";
-    let tags = document.createElement("div");
-    tags.className = "order-tags";
-    let pay = document.createElement("span");
-    pay.className = "badge pay";
-    pay.textContent = order.paymentMethod;
-    let status = document.createElement("span");
-    status.className = "badge status";
-    status.textContent = order.status;
-    tags.appendChild(pay);
-    tags.appendChild(status);
-    foot.appendChild(sum);
-    foot.appendChild(tags);
-
-    card.appendChild(head);
-    card.appendChild(items);
-    card.appendChild(foot);
+    card.innerHTML = `
+      <div class="order-head">
+        <span class="order-number">Заказ №${order.id}</span>
+        <span class="order-date">${order.createdAt}</span>
+      </div>
+      <div class="order-items">${lines}</div>
+      <div class="order-foot">
+        <span class="order-total">${order.total.toLocaleString("ru-RU")} ₽</span>
+        <span class="order-tags">
+          <span class="badge pay">${order.paymentMethod}</span>
+          <span class="badge status">${order.status}</span>
+        </span>
+      </div>
+    `;
     historyList.appendChild(card);
-  }
+  });
 }
 
 function registerProfile(event) {
@@ -742,6 +661,13 @@ function confirmOrder(event) {
   setNotice("Заказ №" + order.id + " на " + order.total.toLocaleString("ru-RU") + " ₽. Учебный заказ создан. Оплата не выполнялась.", "ok");
 }
 
+let allBtn = document.querySelector("#all");
+let electronicsBtn = document.querySelector("#electronics");
+let clothesBtn = document.querySelector("#clothes");
+let homeBtn = document.querySelector("#home");
+let ascBtn = document.querySelector("#asc");
+let descBtn = document.querySelector("#desc");
+
 allBtn.addEventListener("click", function () {
   selectedCategory = "Все товары";
   setActive(categoryButtons, allBtn);
@@ -812,9 +738,7 @@ document.querySelector("#checkoutForm").addEventListener("submit", confirmOrder)
 loadProfile();
 loadOrders();
 loadCart();
-updateCatalog();
-showDetails();
-showCart();
 showAccount();
 showHistory();
 showSection("catalog");
+loadProducts();
