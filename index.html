@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">Online <span>Shopping</span></h1>
+      <nav class="nav">
+        <button id="navCatalog" class="nav-btn active">Каталог</button>
+        <button id="navCart" class="nav-btn">Корзина</button>
+        <button id="navAccount" class="nav-btn">Личный кабинет</button>
+        <button id="navHistory" class="nav-btn">История заказов</button>
+      </nav>
+      <div class="header-cart">
+        <span class="header-cart-label">Корзина</span>
+        <span id="headerUnits">0 шт.</span>
+        <span id="headerTotal">0 ₽</span>
+      </div>
+      <span class="version">v3.0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="notice" class="notice">Учебный проект: вход и оплата имитируются, реальные списания не выполняются.</p>
+
+    <section id="sectionCatalog" class="section">
+      <div class="layout">
+        <div class="catalog-side">
+          <div class="filters">
+            <div class="filter-row">
+              <span class="filter-title">Категория</span>
+              <div class="buttons">
+                <button id="all" class="category active">Все товары</button>
+                <button id="electronics" class="category">Электроника</button>
+                <button id="clothes" class="category">Одежда</button>
+                <button id="home" class="category">Дом</button>
+              </div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-title">Поиск и цена</span>
+              <div class="fields">
+                <input id="search" class="search" type="text" placeholder="Название товара">
+                <input id="minPrice" class="num" type="text" placeholder="Цена от">
+                <input id="maxPrice" class="num" type="text" placeholder="Цена до">
+                <button id="apply" class="primary">Применить</button>
+                <button id="reset" class="ghost">Сбросить фильтры</button>
+              </div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-title">Сортировка</span>
+              <div class="buttons">
+                <button id="asc" class="sort">По возрастанию</button>
+                <button id="desc" class="sort">По убыванию</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="list-head">
+            <h2>Главный каталог</h2>
+            <p id="counter">Всего товаров: 0</p>
+          </div>
+
+          <div id="catalog"></div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <h2>Информация о товаре</h2>
+            <div class="fields">
+              <input id="detailId" class="num" type="text" placeholder="ID товара">
+              <button id="detailBtn" class="ghost">Подробнее</button>
+            </div>
+            <div id="details" class="text-block">Товар не выбран</div>
+            <button id="addBtn" class="primary wide">Добавить в корзину</button>
+            <p class="hint">ID товара виден на карточке после выбора или введите его вручную.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sectionCart" class="section hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Корзина</h2>
+          <button id="clearBtn" class="ghost small">Очистить корзину</button>
+        </div>
+        <div id="cart" class="text-block">Корзина пуста</div>
+        <div class="cart-by-id">
+          <span class="block-title">Действие по ID позиции</span>
+          <div class="fields">
+            <input id="cartId" class="num" type="text" placeholder="ID позиции">
+            <button id="cartMinus" class="step">−</button>
+            <button id="cartPlus" class="step">+</button>
+            <button id="cartRemove" class="remove">Удалить</button>
+          </div>
+        </div>
+        <div class="totals">
+          <div class="total-row"><span>Позиций</span><b id="positions">0</b></div>
+          <div class="total-row"><span>Единиц</span><b id="units">0</b></div>
+          <div class="total-row sum"><span>Итого</span><b id="total">0 ₽</b></div>
+        </div>
+        <button id="checkoutBtn" class="primary wide">Оформить заказ</button>
+      </div>
+    </section>
+
+    <section id="sectionAccount" class="section hidden">
+      <div id="guestBox" class="guest">
+        <div class="panel">
+          <h2>Регистрация</h2>
+          <form id="regForm" novalidate>
+            <label class="field-label" for="regName">Имя</label>
+            <input id="regName" type="text" placeholder="Алексей">
+            <label class="field-label" for="regEmail">Электронная почта</label>
+            <input id="regEmail" type="email" placeholder="student@example.com">
+            <p id="regError" class="form-error"></p>
+            <button type="submit" class="primary wide">Создать учебный профиль</button>
+          </form>
+          <p class="hint">Один локальный профиль на браузер. Только вымышленные данные.</p>
+        </div>
+        <div class="panel">
+          <h2>Вход</h2>
+          <form id="loginForm" novalidate>
+            <label class="field-label" for="loginEmail">Электронная почта</label>
+            <input id="loginEmail" type="email" placeholder="student@example.com">
+            <p id="loginError" class="form-error"></p>
+            <button type="submit" class="primary wide">Войти</button>
+          </form>
+          <p class="hint">Проверка email лишь имитирует вход. Пароли и токены не используются.</p>
+        </div>
+      </div>
+
+      <div id="accountBox" class="panel hidden">
+        <div class="panel-head">
+          <h2>Личный кабинет</h2>
+          <button id="logoutBtn" class="ghost small">Выйти</button>
+        </div>
+        <p id="accountName" class="account-name"></p>
+        <p id="accountEmail" class="account-email"></p>
+        <p id="accountOrders" class="account-orders"></p>
+        <button id="toHistoryBtn" class="primary wide">Открыть историю заказов</button>
+      </div>
+    </section>
+
+    <section id="sectionHistory" class="section hidden">
+      <div class="panel">
+        <h2>История заказов</h2>
+        <div id="historyList" class="history-list">История доступна после учебного входа.</div>
+      </div>
+    </section>
+
+    <section id="sectionCheckout" class="section hidden">
+      <div class="layout">
+        <div class="panel">
+          <h2>Состав заказа</h2>
+          <div id="checkoutSummary" class="text-block"></div>
+          <div class="totals">
+            <div class="total-row sum"><span>Предварительный итог</span><b id="checkoutTotal">0 ₽</b></div>
+          </div>
+          <p class="hint">Итог пересчитывается по ценам каталога при подтверждении.</p>
+        </div>
+        <div class="panel">
+          <h2>Оформление</h2>
+          <form id="checkoutForm" novalidate>
+            <label class="field-label" for="recipient">Имя получателя</label>
+            <input id="recipient" type="text" placeholder="Алексей">
+            <label class="field-label" for="address">Адрес доставки</label>
+            <input id="address" type="text" placeholder="Учебная, 10">
+            <label class="field-label" for="payMethod">Способ оплаты</label>
+            <select id="payMethod">
+              <option value="">— выберите способ —</option>
+              <option value="Debit">Debit — собственные средства</option>
+              <option value="Credit">Credit — кредитные средства</option>
+            </select>
+            <p id="checkoutError" class="form-error"></p>
+            <button type="submit" class="primary wide">Подтвердить заказ</button>
+            <button type="button" id="backToCart" class="ghost wide">Назад в корзину</button>
+          </form>
+          <p class="hint">Балансы, лимиты и списания проверяет Java Backend на этапе №4.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Online Shopping • Frontend v3.0 • учебная имитация входа и оплаты</span>
+      <span>Данные браузера: os_profile • os_cart • os_orders</span>
+    </footer>
+  </main>
+
+  <script src="shop.js"></script>
+</body>
+</html>
