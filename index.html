@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Online Shopping</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="header">
@@ -132,23 +131,9 @@
             <button type="submit" class="primary wide">Войти</button>
           </form>
 
-          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #333;">
             <p class="field-label" style="margin-bottom: 8px;">Быстрый вход и регистрация</p>
-            <div id="g_id_onload"
-                 data-client_id="549639149022-c89ho7usj7uak0cbp6ism7n27og0cm2k.apps.googleusercontent.com"
-                 data-context="signin"
-                 data-ux_mode="popup"
-                 data-callback="handleGoogleLogin"
-                 data-auto_prompt="false">
-            </div>
-            <div class="g_id_signin"
-                 data-type="standard"
-                 data-shape="rectangular"
-                 data-theme="outline"
-                 data-text="continue_with"
-                 data-size="large"
-                 data-logo_alignment="left">
-            </div>
+            <div id="googleBtn"></div>
           </div>
 
           <p class="hint">Проверка email или Google-аккаунта сохраняет профиль только в вашем браузере.</p>
