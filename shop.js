@@ -1,3 +1,5 @@
+сonst GOOGLE_CLIENT_ID = "549639149022-c89ho7usj7uak0cbp6ism7n27og0cm2k.apps.googleusercontent.com";
+
 let catalog = document.querySelector("#catalog");
 let counter = document.querySelector("#counter");
 let categoryButtons = document.querySelectorAll(".category");
