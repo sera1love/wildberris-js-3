@@ -535,13 +535,59 @@ function loginProfile(event) {
   setNotice("Учебный вход выполнен: " + profile.name + ".", "ok");
 }
 
+function parseJwt(token) {
+  const base64Url = token.split(".")[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const jsonPayload = decodeURIComponent(
+    window.atob(base64)
+      .split("")
+      .map(function (c) {
+        return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+      })
+      .join("")
+  );
+  return JSON.parse(jsonPayload);
+}
+
+window.handleGoogleLogin = function (response) {
+  try {
+    const userData = parseJwt(response.credential);
+
+    profile = {
+      name: userData.name,
+      email: userData.email.toLowerCase()
+    };
+
+    if (!saveProfile()) {
+      profile = null;
+      return;
+    }
+
+    regError.textContent = "";
+    loginError.textContent = "";
+    isLoggedIn = true;
+
+    showAccount();
+    showHistory();
+    showSection("account");
+    setNotice("Вход через Google выполнен: " + profile.name + ".", "ok");
+  } catch (error) {
+    console.error("Ошибка Google авторизации:", error);
+    setNotice("Не удалось войти через Google.", "error");
+  }
+};
+
 function logout() {
   isLoggedIn = false;
+  if (window.google && google.accounts && google.accounts.id) {
+    google.accounts.id.disableAutoSelect();
+  }
   showAccount();
   showHistory();
   showSection("account");
   setNotice("Вы вышли. Каталог и корзина доступны без входа.", "ok");
 }
+
 
 function showCheckoutSummary() {
   let text = "";
