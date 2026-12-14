@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Online Shopping</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="header">
@@ -14,6 +15,7 @@
         <button id="navCatalog" class="nav-btn active">Каталог</button>
         <button id="navCart" class="nav-btn">Корзина</button>
         <button id="navAccount" class="nav-btn">Личный кабинет</button>
+        <button id="navBank" class="nav-btn">Банк</button>
         <button id="navHistory" class="nav-btn">История заказов</button>
       </nav>
       <div class="header-cart">
@@ -21,7 +23,7 @@
         <span id="headerUnits">0 шт.</span>
         <span id="headerTotal">0 р</span>
       </div>
-      <span class="version">v3.0</span>
+      <span class="version">v4.0</span>
     </div>
   </header>
 
@@ -131,8 +133,8 @@
             <button type="submit" class="primary wide">Войти</button>
           </form>
 
-          <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #333;">
-            <p class="field-label" style="margin-bottom: 8px;">Быстрый вход и регистрация</p>
+          <div class="google-block">
+            <p class="field-label">Быстрый вход и регистрация</p>
             <div id="googleBtn"></div>
           </div>
 
@@ -148,7 +150,63 @@
         <p id="accountName" class="account-name"></p>
         <p id="accountEmail" class="account-email"></p>
         <p id="accountOrders" class="account-orders"></p>
-        <button id="toHistoryBtn" class="primary wide">Открыть историю заказов</button>
+        <button id="toBankBtn" class="primary wide">Открыть банк</button>
+        <button id="toHistoryBtn" class="ghost wide">Открыть историю заказов</button>
+      </div>
+    </section>
+
+    <section id="sectionBank" class="section hidden">
+      <div id="bankGuest" class="panel">
+        <h2>Банк</h2>
+        <p id="bankGuestMsg" class="hint">Банк доступен после учебного входа.</p>
+        <button id="bankToAccount" class="primary wide">Перейти в личный кабинет</button>
+      </div>
+
+      <div id="bankBox" class="hidden">
+        <div class="bank-cards">
+          <div class="panel">
+            <h2>Debit Account</h2>
+            <p class="bank-sum" id="debitSum">0 ₽</p>
+            <p class="hint">Собственные средства. Пополнение — учебное внесение денег извне.</p>
+            <form id="topUpForm" class="bank-form" novalidate>
+              <label class="field-label" for="topUpAmount">Сумма пополнения, ₽</label>
+              <div class="fields">
+                <input id="topUpAmount" type="text" placeholder="Например, 5000">
+                <button type="submit" class="primary">Пополнить</button>
+              </div>
+              <p id="topUpError" class="form-error"></p>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Credit Account</h2>
+            <div class="bank-line"><span>Кредитный лимит</span><b id="creditLimitSum">0 ₽</b></div>
+            <div class="bank-line"><span>Задолженность</span><b id="creditDebtSum">0 ₽</b></div>
+            <div class="bank-line avail"><span>Доступный кредит</span><b id="creditAvailSum">0 ₽</b></div>
+            <p class="hint">Каждое использование кредита: разовая надбавка 10% от суммы, округлённая до рубля. Проценты сразу входят в долг.</p>
+            <form id="c2dForm" class="bank-form" novalidate>
+              <label class="field-label" for="c2dAmount">Перевод Credit → Debit, ₽</label>
+              <div class="fields">
+                <input id="c2dAmount" type="text" placeholder="Например, 2000">
+                <button type="submit" class="primary">Перевести на Debit</button>
+              </div>
+              <p id="c2dError" class="form-error"></p>
+            </form>
+            <form id="d2cForm" class="bank-form" novalidate>
+              <label class="field-label" for="d2cAmount">Погашение Debit → Credit, ₽</label>
+              <div class="fields">
+                <input id="d2cAmount" type="text" placeholder="Например, 1000">
+                <button type="submit" class="primary">Погасить долг</button>
+              </div>
+              <p id="d2cError" class="form-error"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>История операций</h2>
+          <div id="bankHistory" class="history-list">Операций пока нет</div>
+        </div>
       </div>
     </section>
 
@@ -191,7 +249,7 @@
     </section>
 
     <footer class="footer">
-      <span>Online Shopping - Frontend v3.0</span>
+      <span>Online Shopping - Frontend v4.0</span>
     </footer>
   </main>
 
