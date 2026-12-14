@@ -561,3 +561,50 @@ button.wide { width: 100%; margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ===== Банк (ТЗ №4) ===== */
+.bank-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.bank-sum {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--magenta);
+}
+
+.bank-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bank-line b { color: var(--text); }
+.bank-line.avail b { color: var(--ok); }
+
+.bank-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.bank-form .fields input { flex: 1 1 130px; min-width: 0; }
+
+.pay-btn { margin-top: 10px; }
+
+.google-block {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.google-block .field-label { margin: 0 0 8px; }
+
+#googleBtn { min-height: 40px; color: var(--muted); font-size: 13px; }
