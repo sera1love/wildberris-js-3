@@ -562,7 +562,6 @@ button.wide { width: 100%; margin-top: 12px; }
   * { animation: none !important; transition: none !important; }
 }
 
-/* ===== Банк (ТЗ №4) ===== */
 .bank-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
